@@ -1,0 +1,30 @@
+syntax = "proto3";
+
+package chat;
+
+service ChatService {
+  // Unary: send a message to the room
+  rpc SendMessage (ChatMessage) returns (Empty);
+
+  // Server streaming: subscribe to receive messages from the room
+  rpc Subscribe (SubscribeRequest) returns (stream ChatMessage);
+}
+
+enum MessageType {
+  MESSAGE = 0;
+  JOIN    = 1;
+  LEAVE   = 2;
+}
+
+message ChatMessage {
+  string      user    = 1;
+  string      content = 2;
+  int64       sent_at = 3;
+  MessageType type    = 4;
+}
+
+message SubscribeRequest {
+  string user = 1;
+}
+
+message Empty {}
